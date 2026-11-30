@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ridgeline Weather Network — Spring Health &amp; Maintenance Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 12mm 13mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    font-size: 9.6pt;
+    line-height: 1.38;
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 14px 18px;
+  }
+  header {
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  header h1 { font-size: 14.5pt; font-weight: 700; color: #0f172a; }
+  header .meta { font-size: 8.2pt; color: #475569; text-align: right; }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .card {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 8px 10px;
+    background: #f8fafc;
+  }
+  .card.priority { border-left: 4px solid #b91c1c; background: #fef2f2; }
+  .card.trust { border-left: 4px solid #0f766e; background: #f0fdfa; }
+  .card h2 {
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #334155;
+    margin-bottom: 3px;
+  }
+  .card p { font-size: 8.9pt; color: #1e293b; }
+  h3 {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 9px 0 4px 0;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 2px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.3pt;
+    margin-bottom: 8px;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 3.5px 5.5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
+  .badge {
+    display: inline-block;
+    padding: 1px 4.5px;
+    border-radius: 3px;
+    font-size: 7.4pt;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .ok { background: #dcfce7; color: #166534; }
+  .fix { background: #fef3c7; color: #92400e; }
+  .bad { background: #fee2e2; color: #991b1b; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 10px;
+  }
+  ul, ol { padding-left: 15px; font-size: 8.6pt; }
+  li { margin-bottom: 2.5px; }
+  .footer-note {
+    margin-top: 6px;
+    font-size: 8pt;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
+  }
+  @media print { body { padding: 0; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Ridgeline Weather Network — Spring Health Report</h1>
+    <div style="font-size:8.6pt;color:#475569;">6-Week Data Audit (1 March – 11 April 2025) &amp; Technician Dispatch Plan</div>
+  </div>
+  <div class="meta">
+    Prepared for: Network Coordinator<br>
+    Stations: S01–S08 (10-min intervals)
+  </div>
+</header>
+
+<div class="summary-grid">
+  <div class="card trust">
+    <h2>Decision 1: Data for Spring Summary</h2>
+    <p><strong>Most network data is usable channel-by-channel.</strong> Station <strong>S01</strong> is clean across all channels. The other seven stations have isolated, specific issues—none require discarding an entire station. After three software fixes (S02 pressure offset, S06 clock shift, S08 duplicate day) and five targeted exclusions, the remaining records are reliable for the spring summary.</p>
+  </div>
+  <div class="card priority">
+    <h2>Decision 2: Technician Visit Next Week</h2>
+    <p><strong>Send the technician to S07 (Riverbend Farm).</strong> Its replacement anemometer (installed 26 March) reads roughly <strong>0.29&times;</strong> of nearby valley stations. Unlike S06’s clock or S02’s pressure offset, S07’s wind speed cannot be corrected in software without inspecting the new sensor’s model and calibration setting on site.</p>
+  </div>
+</div>
+
+<h3>1. Station-by-Station Data Usability (Channel Level)</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Station</th>
+      <th>Temp</th>
+      <th>Humidity</th>
+      <th>Pressure</th>
+      <th>Wind</th>
+      <th>Rain</th>
+      <th>Sunlight</th>
+      <th>Coordinator Action Summary</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>S01</strong> Saddle Ridge Hut</td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td>Clean across all 6,048 intervals; snow events did not interrupt logging.</td>
+    </tr>
+    <tr>
+      <td><strong>S02</strong> North Mesa School</td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge fix">Correct</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td>Subtract <strong>6.73 hPa</strong> from pressure from 21 Mar 17:20 UTC onward (uncalibrated spare board).</td>
+    </tr>
+    <tr>
+      <td><strong>S03</strong> Valley Library</td>
+      <td><span class="badge bad">Partial</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td>Exclude 4 temp spikes (-40/+85 °C) and 80.2-hr flatline (18–21 Mar); other 6 channels clean.</td>
+    </tr>
+    <tr>
+      <td><strong>S04</strong> Foothills Garden</td>
+      <td><span class="badge bad">Partial</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge bad">Partial</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td>Exclude rain 29 Mar–2 Apr 16:30 (clogged funnel + 33.4 mm dump). Exclude daytime temp after 20 Mar (+1.64 °C bias).</td>
+    </tr>
+    <tr>
+      <td><strong>S05</strong> Eastside Rec Centre</td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge bad">Partial</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td>Exclude humidity 7–11 Mar (100–105%); rest of RH is valid. Exclude location metadata from maps (GPS is 20.45 km north).</td>
+    </tr>
+    <tr>
+      <td><strong>S06</strong> South Hills Fire</td>
+      <td><span class="badge fix">Shift UTC</span></td>
+      <td><span class="badge fix">Shift UTC</span></td>
+      <td><span class="badge fix">Shift UTC</span></td>
+      <td><span class="badge fix">Shift UTC</span></td>
+      <td><span class="badge fix">Shift UTC</span></td>
+      <td><span class="badge fix">Shift UTC</span></td>
+      <td>Add <strong>+6 hours</strong> to all timestamps from 24 Mar 16:10 UTC onward (clock reset to local MDT after battery swap).</td>
+    </tr>
+    <tr>
+      <td><strong>S07</strong> Riverbend Farm</td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge bad">Exclude*</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td><span class="badge ok">Usable</span></td>
+      <td>Exclude wind speed from 26 Mar 18:20 UTC onward (new anemometer reads 0.29&times; peers). Wind direction is usable.</td>
+    </tr>
+    <tr>
+      <td><strong>S08</strong> Plains Grange Hall</td>
+      <td><span class="badge fix">Dedup</span></td>
+      <td><span class="badge fix">Dedup</span></td>
+      <td><span class="badge fix">Dedup</span></td>
+      <td><span class="badge fix">Dedup</span></td>
+      <td><span class="badge fix">Dedup</span></td>
+      <td><span class="badge fix">Dedup</span></td>
+      <td>Exclude 35.7-hr gap (16–18 Mar SIM outage); remove 144 exact duplicate rows on 5 Apr. Remaining data is usable.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>2. Required Corrections &amp; Exclusions (Matches <code>flags.csv</code>)</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Action</th>
+      <th>Station &amp; Channel</th>
+      <th>Period (UTC)</th>
+      <th>Evidence &amp; Handling</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="badge fix">Correct</span></td>
+      <td><strong>S06</strong> — All channels</td>
+      <td>24 Mar 16:10 – 11 Apr 23:50</td>
+      <td>Logger clock fell 6 hours behind GPS UTC after battery reboot. Add +6 hours to restore true UTC.</td>
+    </tr>
+    <tr>
+      <td><span class="badge fix">Correct</span></td>
+      <td><strong>S02</strong> — Pressure</td>
+      <td>21 Mar 17:20 – 11 Apr 23:50</td>
+      <td>Uncalibrated spare pressure board reads +6.73 hPa high vs. elevation-adjusted peers. Subtract 6.73 hPa.</td>
+    </tr>
+    <tr>
+      <td><span class="badge fix">Correct</span></td>
+      <td><strong>S08</strong> — All channels</td>
+      <td>5 Apr 00:00 – 5 Apr 23:50</td>
+      <td>144 timestamps appear twice with identical values. Deduplicate by keeping the first occurrence.</td>
+    </tr>
+    <tr>
+      <td><span class="badge bad">Exclude</span></td>
+      <td><strong>S07</strong> — Wind speed</td>
+      <td>26 Mar 18:20 – 11 Apr 23:50</td>
+      <td>Different-brand anemometer under-reads (ratio fell from 1.14&times; to 0.29&times;). Exclude until calibrated on site.</td>
+    </tr>
+    <tr>
+      <td><span class="badge bad">Exclude</span></td>
+      <td><strong>S04</strong> — Rain</td>
+      <td>29 Mar 00:00 – 2 Apr 16:30</td>
+      <td>Funnel clogged (0 mm during 31.2 mm peer storm), then dumped 33.4 mm during dry-weather cleaning.</td>
+    </tr>
+    <tr>
+      <td><span class="badge bad">Exclude</span></td>
+      <td><strong>S03</strong> — Temperature</td>
+      <td>18–21 Mar &amp; 4 spikes</td>
+      <td>Exclude 80.2-hr flatline at 6.5 °C and four single-reading spikes (-40 °C, +85 °C).</td>
+    </tr>
+    <tr>
+      <td><span class="badge bad">Exclude</span></td>
+      <td><strong>S05</strong> — Humidity &amp; Meta</td>
+      <td>7–11 Mar / Full 6 weeks</td>
+      <td>Exclude RH during 100–105% fault (7–11 Mar). Exclude S05 map coordinates until 20.45 km GPS mismatch is verified.</td>
+    </tr>
+    <tr>
+      <td><span class="badge bad">Exclude</span></td>
+      <td><strong>S08</strong> — Missing gap</td>
+      <td>16 Mar 14:00 – 18 Mar 01:30</td>
+      <td>214 intervals missing due to SIM outage; leave as missing (do not interpolate).</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="two-col">
+  <div>
+    <h3>3. One-Hour Technician Plan: S07 (Riverbend Farm)</h3>
+    <ol>
+      <li><strong>0–15 min (Check first):</strong> Inspect the replacement anemometer make/model, wiring, and pulse-per-revolution specification, and check cup rotation.</li>
+      <li><strong>15–35 min:</strong> Compare live logger wind readings against a handheld reference anemometer to measure the scaling factor.</li>
+      <li><strong>35–50 min:</strong> Program the matching calibration multiplier in the logger or reinstall a standard network-matched anemometer.</li>
+      <li><strong>50–60 min:</strong> Verify one full 10-minute logged interval matches the handheld reference and log the change.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>4. Remaining Uncertainties</h3>
+    <ul>
+      <li><strong>S04 Daytime Warm Bias:</strong> Daytime temperatures rose +1.64 °C vs. peers after mid-March while nighttime stayed within 0.3 °C (consistent with white-painted fence/post reflection, though microclimate warming cannot be ruled out without a side-by-side sensor).</li>
+      <li><strong>S05 Coordinate Mismatch:</strong> S05's GPS latitude (39.7540° N) matches S04's latitude exactly—likely a copy-paste typo in <code>stations.csv</code> rather than a physical move, but requires confirmation.</li>
+      <li><strong>S08 Outage:</strong> 35.7 hours (16–18 March) are permanently missing.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="footer-note">
+  <strong>Note on S06 (Second-Best Candidate):</strong> S06's 6-hour clock error can be fixed in software for historical data and by asking a local fire-station volunteer to switch the logger clock from local MDT back to UTC—saving the specialist technician visit for S07's physical calibration.
+</div>
+
+</body>
+</html>
